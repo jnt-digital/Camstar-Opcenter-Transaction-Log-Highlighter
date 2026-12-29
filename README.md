@@ -79,7 +79,7 @@ Do this in a copy of the log, because the times are lost then.
 
 ## More tools for transaction logs
 
-The highlighter colors the text. **Camstar Treeview** for Notepad++ and **Opcenter Transaction Log** for VS Code and Cursor show the log as a tree, so you see what ran, in which order, and where it stopped. [JnTTools](https://github.com/jnt-digital/JnTTools) says what they do. The downloads will be there too. They have their own license.
+The highlighter colors the text. **Camstar Treeview** for Notepad++ and **Opcenter Transaction Log** for VS Code show the log as a tree, so you see what ran, in which order, and where it stopped. [JnTTools](https://github.com/jnt-digital/JnTTools) says what they do. The downloads will be there too. They have their own license.
 
 ## License
 
