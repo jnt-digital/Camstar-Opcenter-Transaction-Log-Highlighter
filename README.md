@@ -1,126 +1,73 @@
-# Camstar - Opcenter Transaction Log Highlighter
+# Transaction Log Highlighter
 
-<div align="center">
-  <h3>Camstar - Opcenter Transaction Log Highlighter</h3>
-  <p>
-    A Notepad++ plugin to highlight and enhance the readability of your Transaction Logs for Opcenter and Camstar.
-    <br />
-    <a href="https://github.com/M4ndarrr/Camstar-Opcenter-Transaction-Log-Highlighter/Syntax-Highlighter-Transcation.docx"><strong>Explore the Documentation »</strong></a>
-    <br />
-    <br />
-    <a href="https://github.com/M4ndarrr/Camstar-Opcenter-Transaction-Log-Highlighter/issues">Report a Bug</a>
-    ·
-    <a href="https://github.com/M4ndarrr/Camstar-Opcenter-Transaction-Log-Highlighter/issues">Request a Feature</a>
-  </p>
-</div>
+<p>
+  <img src="assets/banner.png" alt="JnT Digital. Transaction Log Highlighter, colors for Opcenter Execution logs in Notepad++." width="100%">
+</p>
 
----
+Two language files for Notepad++ that color and fold the transaction logs of Opcenter Execution (formerly Camstar). One is for the light mode, one for the dark mode.
 
-## Table of Contents
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/log-colors-dark.png">
+    <img src="assets/log-colors-light.png" alt="The same nine lines of an invented log twice. Left in one color, right with colors for Depth, CDO, Field, Event, Method, Exec and the exception." width="100%">
+  </picture>
+</p>
 
-1. [About the Project](#about-the-project)
-2. [Getting Started](#getting-started)
-   - [Prerequisites](#prerequisites)
-   - [Installation](#installation)
-3. [Usage](#usage)
-4. [License](#license)
-5. [Contact](#contact)
+## Install
 
----
+1. Save the file for your mode. Open the link, press *Download raw file*:
 
-## About the Project
+   | Mode of Notepad++ | File | Name in the menu |
+   |---|---|---|
+   | Light | [CamstarTranLang.xml](CamstarTranLang.xml) | CAMSTAR |
+   | Dark | [CamstarTranLang_DarkMode.xml](CamstarTranLang_DarkMode.xml) | CAMSTARDark |
 
-Working with Transaction Logs in Opcenter and Camstar can often be confusing. To address this, I created a simple plugin for Notepad++ to highlight and beautify these logs, making them easier to navigate and understand.
+2. In [Notepad++](https://notepad-plus-plus.org/downloads/) open *Language > User Defined Language > Define your language...*, press *Import...* and choose the file.
+3. Restart Notepad++.
 
-<p align="right">(<a href="#readme-top">Back to top</a>)</p>
+Files with the extension `.log` get the colors by themselves. For any other file choose the name in the menu *Language*. Import only one of the two files, because both are for `.log`.
 
----
+## What you see
 
-## Getting Started
+| In the log | Helps you to find |
+|---|---|
+| `Depth:` and `Leaving Depth:` | Where a block starts and ends. You can fold it |
+| `CDO:`, `Field:`, `Event:`, `Method:`, `Perform:` | What ran, each kind in its own color |
+| `Exec:` | The functions of a CLF |
+| `CLF::` and `Transaction::` | Variables |
+| `EXCEPTION` | The error, red to the end of the line |
 
-### Prerequisites
+## Work with a long log
 
-You need to have [Notepad++](https://notepad-plus-plus.org/downloads/) installed.
+| You want to | Do this |
+|---|---|
+| Fold or unfold everything | `Alt+0` or `Alt+Shift+0` |
+| Fold or unfold one level, for example level 1 | `Alt+1` or `Alt+Shift+1` |
+| Mark a line, go to the next or the previous mark | `Ctrl+F2`, then `F2` or `Shift+F2` |
+| Get the parameter names of the functions while you type | *Settings > Preferences > Auto-Completion*, choose *Function and word completion* |
 
-### Installation
+**Remove the time stamps**, for example to compare two logs: press `Ctrl+H`, choose *Regular expression*, leave *Replace with* empty and search for:
 
-Follow these steps for installation:
+```
+^\d{14}\.\d{3}\t\d+\t
+```
 
-1. Open Notepad++.
-2. Navigate to `Language` > `Define Your Language` > `Import`, then select the file provided in the repository.
-   ![Step 1 Screenshot][1-screenshot]  
-   ![Step 2 Screenshot][2-screenshot]
-3. Go to `Settings` > `Preferences` > `Auto-completion` and configure as shown below:
-   ![Step 3 Screenshot][3-screenshot]
+Do this in a copy of the log, because the times are lost then.
 
-<p align="right">(<a href="#readme-top">Back to top</a>)</p>
+## More tools for transaction logs
 
----
-
-## Usage
-
-1. Shortcuts:
-   ![Shortcut Screenshot][4-screenshot]
-2. Default Short Keys:
-   - **Toggle Bookmark**: `Ctrl+F2`
-   - **Next Bookmark**: `F2`
-   - **Previous Bookmark**: `Shift+F2`
-   ![Short Keys Screenshot][5-screenshot]
-
-<p align="right">(<a href="#readme-top">Back to top</a>)</p>
-
----
+The highlighter colors the text. **Camstar Treeview** for Notepad++ and **Opcenter Transaction Log** for VS Code and Cursor show the log as a tree, so you see what ran, in which order, and where it stopped. [JnTTools](https://github.com/jnt-digital/JnTTools) says what they do and when you can download them. They have their own license.
 
 ## License
 
-This project is distributed under the GNU License. See the `LICENSE.txt` file for more details.
+The language files are free under the [GNU General Public License, version 3](LICENSE.txt). They need no license file from JNT Digital.
 
-<p align="right">(<a href="#readme-top">Back to top</a>)</p>
+## Questions and problems
 
----
+Write to [jan.tichy@jnt-digital.net](mailto:jan.tichy@jnt-digital.net). Please do not put a log into a GitHub issue, because everyone can read it and a log can hold customer data.
 
-## Contact
+## About JnT Digital
 
-Jan Tichy  
-[![LinkedIn][linkedin-shield]][linkedin-url]  
-Email: jan.tichy@jnt-digital.net
+Your Opcenter Execution Partner. More at [www.jnt-digital.net](https://www.jnt-digital.net).
 
-<p align="right">(<a href="#readme-top">Back to top</a>)</p>
-
-
-<!-- MARKDOWN LINKS & IMAGES -->
-<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-[contributors-shield]: https://img.shields.io/github/contributors/othneildrew/Best-README-Template.svg?style=for-the-badge
-[contributors-url]: https://github.com/M4ndarrr/Camstar-Opcenter-Transaction-Log-Highlighter/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/othneildrew/Best-README-Template.svg?style=for-the-badge
-[forks-url]: https://github.com/M4ndarrr/Camstar-Opcenter-Transaction-Log-Highlighter/network/members
-[stars-shield]: https://img.shields.io/github/stars/othneildrew/Best-README-Template.svg?style=for-the-badge
-[stars-url]: https://github.com/M4ndarrr/Camstar-Opcenter-Transaction-Log-Highlighter/stargazers
-[issues-shield]: https://img.shields.io/github/issues/othneildrew/Best-README-Template.svg?style=for-the-badge
-[issues-url]: https://github.com/M4ndarrr/Camstar-Opcenter-Transaction-Log-Highlighter/issues
-[license-shield]: https://img.shields.io/github/license/othneildrew/Best-README-Template.svg?style=for-the-badge
-[license-url]: https://github.com/M4ndarrr/Camstar-Opcenter-Transaction-Log-Highlighter/blob/master/LICENSE.txt
-[linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
-[linkedin-url]: https://www.linkedin.com/in/jantichy-jntdigital/
-[1-screenshot]: images/1.png
-[2-screenshot]: images/2.png
-[3-screenshot]: images/3.png
-[4-screenshot]: images/4.png
-[5-screenshot]: images/5.png
-[6-screenshot]: images/6.png
-[Next.js]: https://img.shields.io/badge/next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white
-[Next-url]: https://nextjs.org/
-[React.js]: https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
-[React-url]: https://reactjs.org/
-[Vue.js]: https://img.shields.io/badge/Vue.js-35495E?style=for-the-badge&logo=vuedotjs&logoColor=4FC08D
-[Vue-url]: https://vuejs.org/
-[Angular.io]: https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white
-[Angular-url]: https://angular.io/
-[Svelte.dev]: https://img.shields.io/badge/Svelte-4A4A55?style=for-the-badge&logo=svelte&logoColor=FF3E00
-[Svelte-url]: https://svelte.dev/
-[Laravel.com]: https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white
-[Laravel-url]: https://laravel.com
-[Bootstrap.com]: https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white
-[Bootstrap-url]: https://getbootstrap.com
-[JQuery.com]: https://img.shields.io/badge/jQuery-0769AD?style=for-the-badge&logo=jquery&logoColor=white
-[JQuery-url]: https://jquery.com 
+The tools are not products of Siemens. Siemens, Opcenter and Camstar are names of Siemens or its affiliates and only say what the tools work with.
