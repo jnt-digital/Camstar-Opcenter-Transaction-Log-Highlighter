@@ -23,7 +23,7 @@ Two language files for Notepad++ that color and fold the transaction logs of Opc
    | Dark | [CamstarTranLang_DarkMode.xml](CamstarTranLang_DarkMode.xml) | CAMSTARDark |
 
 2. In [Notepad++](https://notepad-plus-plus.org/downloads/) open *Language > User Defined Language > Define your language...*, press *Import...* and choose the file.
-3. Restart Notepad++.
+3. Close logs that are already open and open them again. A restart is not needed.
 
 Files with the extension `.log` get the colors by themselves. For any other file choose the name in the menu *Language*. Import only one of the two files, because both are for `.log`.
 
@@ -32,8 +32,9 @@ Files with the extension `.log` get the colors by themselves. For any other file
 | In the log | Helps you to find |
 |---|---|
 | `Depth:` and `Leaving Depth:` | Where a block starts and ends. You can fold it |
-| `CDO:`, `Field:`, `Event:`, `Method:`, `Perform:` | What ran, each kind in its own color |
+| `CDO:`, `Field:`, `Event:`, `Method:`, `Perform:` | What ran. `Method:` and `Perform:` share one color, the others have their own |
 | `Exec:` | The functions of a CLF |
+| `Condition =`, `From =`, `To =` and other parameter names | What a function got |
 | `CLF::` and `Transaction::` | Variables |
 | `EXCEPTION` | The error, red to the end of the line |
 
@@ -43,10 +44,10 @@ Files with the extension `.log` get the colors by themselves. For any other file
 |---|---|
 | Fold or unfold everything | `Alt+0` or `Alt+Shift+0` |
 | Fold or unfold one level, for example level 1 | `Alt+1` or `Alt+Shift+1` |
+| Fold or unfold the block at the cursor | `Ctrl+Alt+F` or `Ctrl+Alt+Shift+F` |
 | Mark a line, go to the next or the previous mark | `Ctrl+F2`, then `F2` or `Shift+F2` |
-| Get the parameter names of the functions while you type | *Settings > Preferences > Auto-Completion*, choose *Function and word completion* |
 
-**Remove the time stamps**, for example to compare two logs: press `Ctrl+H`, choose *Regular expression*, leave *Replace with* empty and search for:
+**Remove the time stamps**, for example to compare two logs: press `Ctrl+H`, choose *Regular expression*, switch on *Wrap around*, leave *Replace with* empty, enter this in *Find what* and press *Replace All*:
 
 ```
 ^\d{14}\.\d{3}\t\d+\t
@@ -56,11 +57,11 @@ Do this in a copy of the log, because the times are lost then.
 
 ## More tools for transaction logs
 
-The highlighter colors the text. **Camstar Treeview** for Notepad++ and **Opcenter Transaction Log** for VS Code and Cursor show the log as a tree, so you see what ran, in which order, and where it stopped. [JnTTools](https://github.com/jnt-digital/JnTTools) says what they do and when you can download them. They have their own license.
+The highlighter colors the text. **Camstar Treeview** for Notepad++ and **Opcenter Transaction Log** for VS Code and Cursor show the log as a tree, so you see what ran, in which order, and where it stopped. [JnTTools](https://github.com/jnt-digital/JnTTools) says what they do. The downloads will be there too. They have their own license.
 
 ## License
 
-The language files are free under the [GNU General Public License, version 3](LICENSE.txt). They need no license file from JNT Digital.
+The language files are free under the [GNU General Public License, version 3](LICENSE.txt) or any later version. They need no license file from JNT Digital.
 
 ## Questions and problems
 
