@@ -13,6 +13,12 @@ Two language files for Notepad++ that color and fold the transaction logs of Opc
   </picture>
 </p>
 
+A real log in Notepad++ with the light file:
+
+<p>
+  <img src="assets/notepad-log.png" alt="Screenshot of Notepad++ with a transaction log. Each block from Depth to Leaving Depth can be folded at the left side, and keywords, parameters, variables and texts have their own colors." width="100%">
+</p>
+
 ## Install
 
 1. Save the file for your mode. Open the link, press *Download raw file*:
